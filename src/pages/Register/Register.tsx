@@ -1,15 +1,11 @@
-
 import { useState, type FormEvent, type ChangeEvent } from "react";
 import { isAxiosError } from "axios";
+import { Link } from "react-router";
 import { accountService } from "../../services/AccountService";
 import type { RegisterDTO } from "../../contracts/Account/RegisterDTO";
 import "./Register.css";
 
-type RegisterProps = {
-    onLogin: () => void;
-};
-
-function Register({ onLogin }: RegisterProps) {
+function Register() {
     const [formData, setFormData] = useState<RegisterDTO>({
         name: "",
         dateOfBirth: "",
@@ -221,9 +217,7 @@ function Register({ onLogin }: RegisterProps) {
 
                     <p className="auth-switch">
                         Al een account?{" "}
-                        <button type="button" onClick={onLogin}>
-                            Inloggen
-                        </button>
+                        <Link to="/login">Inloggen</Link>
                     </p>
                 </div>
 

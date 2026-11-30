@@ -1,31 +1,43 @@
-
-import { useState } from "react";
+import { Navigate, Route, Routes } from "react-router";
 import Login from "./pages/Login/Login";
 import Register from "./pages/Register/Register";
 import { useAuth } from "./authorization/userAuth";
 
 function App() {
     const { user, loading } = useAuth();
-    const [page, setPage] = useState<"login" | "register">("login");
 
     if (loading) {
-        return <p>Gebruiker controleren...</p>;
+        return <p role="status">Gebruiker controleren...</p>;
     }
 
-    if (user) {
-        return (
-            <main style={{ padding: "40px" }}>
-                <h1>Welkom, {user.name}!</h1>
-                <p>E-mailadres: {user.email}</p>
-                <p>Rol: {user.role}</p>
-            </main>
-        );
-    }
+    const defaultPath = user ? "/dashboard" : "/login";
 
-    return page === "login" ? (
-        <Login onRegister={() => setPage("register")} />
-    ) : (
-        <Register onLogin={() => setPage("login")} />
+    return (
+        <Routes>
+            <Route
+                path="/login"
+                element={user ? <Navigate to="/dashboard" replace /> : <Login />}
+            />
+            <Route
+                path="/register"
+                element={user ? <Navigate to="/dashboard" replace /> : <Register />}
+            />
+            <Route
+                path="/dashboard"
+                element={
+                    user ? (
+                        <main style={{ padding: "40px" }}>
+                            <h1>Welkom, {user.name}!</h1>
+                            <p>E-mailadres: {user.email}</p>
+                            <p>Rol: {user.role}</p>
+                        </main>
+                    ) : (
+                        <Navigate to="/login" replace />
+                    )
+                }
+            />
+            <Route path="*" element={<Navigate to={defaultPath} replace />} />
+        </Routes>
     );
 }
 

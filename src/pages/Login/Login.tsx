@@ -1,14 +1,10 @@
-
 import { useState, type FormEvent } from "react";
 import { isAxiosError } from "axios";
+import { Link } from "react-router";
 import "./Login.css";
 import { useAuth } from "../../authorization/userAuth";
 
-type LoginProps = {
-    onRegister: () => void;
-};
-
-function Login({ onRegister }: LoginProps) {
+function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
@@ -120,9 +116,7 @@ function Login({ onRegister }: LoginProps) {
 
                     <p className="auth-switch">
                         Nog geen account?{" "}
-                        <button type="button" onClick={onRegister}>
-                            Maak een account aan
-                        </button>
+                        <Link to="/register">Maak een account aan</Link>
                     </p>
                 </div>
 
