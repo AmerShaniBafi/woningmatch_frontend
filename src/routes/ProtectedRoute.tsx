@@ -1,7 +1,9 @@
+
 import { Navigate, Outlet } from "react-router";
 import { useAuth } from "../authorization/userAuth";
 
 function ProtectedRoute() {
+
     const { user } = useAuth();
 
     if (!user) {

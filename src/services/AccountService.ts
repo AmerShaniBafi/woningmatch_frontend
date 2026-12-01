@@ -1,22 +1,27 @@
+
 import api from "../axiosConfig";
+import { csrfService } from "./CsrfService";
+
 import type { RegisterDTO } from "../contracts/Account/RegisterDTO";
 import type { LoginDTO } from "../contracts/Account/LoginDTO";
 import type { UserResponseDTO } from "../contracts/Account/UserResponseDTO";
 
 export class AccountService {
 
-    // CSRF-token ophalen voordat een POST-verzoek wordt verstuurd.
-    private async getCsrfToken(): Promise<string> {
-        const response = await api.get<string>("/api/auth/csrf");
-        return response.data;
-    }
+    // Haalt de ingelogde gebruiker op.
     async getCurrentUser(): Promise<UserResponseDTO> {
-        const response = await api.get<UserResponseDTO>("/api/auth/me");
+
+        const response = await api.get<UserResponseDTO>(
+            "/api/auth/me"
+        );
+
         return response.data;
     }
-    // Een nieuw account registreren.
+
+    // Registreert een nieuwe gebruiker.
     async register(account: RegisterDTO): Promise<UserResponseDTO> {
-        const csrfToken = await this.getCsrfToken();
+
+        const csrfToken = await csrfService.getCsrfToken();
 
         const response = await api.post<UserResponseDTO>(
             "/api/auth/register",
@@ -31,9 +36,10 @@ export class AccountService {
         return response.data;
     }
 
-    // Inloggen. De backend plaatst het JWT in een HttpOnly-cookie.
+    // Logt de gebruiker in.
     async login(account: LoginDTO): Promise<UserResponseDTO> {
-        const csrfToken = await this.getCsrfToken();
+
+        const csrfToken = await csrfService.getCsrfToken();
 
         const response = await api.post<UserResponseDTO>(
             "/api/auth/login",
@@ -46,6 +52,22 @@ export class AccountService {
         );
 
         return response.data;
+    }
+
+    // Logt de gebruiker uit.
+    async logout(): Promise<void> {
+
+        const csrfToken = await csrfService.getCsrfToken();
+
+        await api.post(
+            "/api/auth/logout",
+            null,
+            {
+                headers: {
+                    "X-XSRF-TOKEN": csrfToken
+                }
+            }
+        );
     }
 }
 

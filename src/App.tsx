@@ -11,6 +11,7 @@ import PublicRoute from "./routes/PublicRoute";
 import { useAuth } from "./authorization/userAuth";
 
 function App() {
+
     const { user, loading } = useAuth();
 
     if (loading) {
@@ -22,13 +23,18 @@ function App() {
 
             {/* Publieke routes */}
             <Route element={<PublicRoute />}>
+
                 <Route path="/login" element={<Login />} />
+
                 <Route path="/register" element={<Register />} />
+
             </Route>
 
             {/* Beveiligde routes */}
             <Route element={<ProtectedRoute />}>
+
                 <Route path="/dashboard" element={<Dashboard />} />
+
             </Route>
 
             {/* Standaardroute */}
