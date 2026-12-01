@@ -1,6 +1,13 @@
+
 import { Navigate, Route, Routes } from "react-router";
+
 import Login from "./pages/Login/Login";
 import Register from "./pages/Register/Register";
+import Dashboard from "./pages/Dashboard/Dashboard";
+
+import ProtectedRoute from "./routes/ProtectedRoute";
+import PublicRoute from "./routes/PublicRoute";
+
 import { useAuth } from "./authorization/userAuth";
 
 function App() {
@@ -10,33 +17,31 @@ function App() {
         return <p role="status">Gebruiker controleren...</p>;
     }
 
-    const defaultPath = user ? "/dashboard" : "/login";
-
     return (
         <Routes>
+
+            {/* Publieke routes */}
+            <Route element={<PublicRoute />}>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+            </Route>
+
+            {/* Beveiligde routes */}
+            <Route element={<ProtectedRoute />}>
+                <Route path="/dashboard" element={<Dashboard />} />
+            </Route>
+
+            {/* Standaardroute */}
             <Route
-                path="/login"
-                element={user ? <Navigate to="/dashboard" replace /> : <Login />}
-            />
-            <Route
-                path="/register"
-                element={user ? <Navigate to="/dashboard" replace /> : <Register />}
-            />
-            <Route
-                path="/dashboard"
+                path="*"
                 element={
-                    user ? (
-                        <main style={{ padding: "40px" }}>
-                            <h1>Welkom, {user.name}!</h1>
-                            <p>E-mailadres: {user.email}</p>
-                            <p>Rol: {user.role}</p>
-                        </main>
-                    ) : (
-                        <Navigate to="/login" replace />
-                    )
+                    <Navigate
+                        to={user ? "/dashboard" : "/login"}
+                        replace
+                    />
                 }
             />
-            <Route path="*" element={<Navigate to={defaultPath} replace />} />
+
         </Routes>
     );
 }
