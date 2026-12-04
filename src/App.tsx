@@ -1,9 +1,9 @@
-
 import { Navigate, Route, Routes } from "react-router";
 
 import Login from "./pages/Login/Login";
 import Register from "./pages/Register/Register";
 import Dashboard from "./pages/Dashboard/Dashboard";
+import Preference from "./pages/Preference/Preference";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 import PublicRoute from "./routes/PublicRoute";
@@ -19,21 +19,36 @@ function App() {
     }
 
     return (
+
         <Routes>
 
             {/* Publieke routes */}
             <Route element={<PublicRoute />}>
 
-                <Route path="/login" element={<Login />} />
+                <Route
+                    path="/login"
+                    element={<Login />}
+                />
 
-                <Route path="/register" element={<Register />} />
+                <Route
+                    path="/register"
+                    element={<Register />}
+                />
 
             </Route>
 
             {/* Beveiligde routes */}
             <Route element={<ProtectedRoute />}>
 
-                <Route path="/dashboard" element={<Dashboard />} />
+                <Route
+                    path="/dashboard"
+                    element={<Dashboard />}
+                />
+
+                <Route
+                    path="/preferences"
+                    element={<Preference />}
+                />
 
             </Route>
 

@@ -1,5 +1,5 @@
-
 import { useState } from "react";
+import { Link } from "react-router";
 
 import { useAuth } from "../../authorization/userAuth";
 import { getApiErrorMessage } from "../../utils/ApiError";
@@ -36,6 +36,7 @@ function Dashboard() {
     };
 
     return (
+
         <main className="dashboard">
 
             <header className="dashboard-header">
@@ -66,6 +67,28 @@ function Dashboard() {
                 <p>
                     Ontdek woningen die bij jouw wensen passen.
                 </p>
+
+                <div className="user-card">
+
+                    <h2>Mijn woonvoorkeuren</h2>
+
+                    <p>
+                        Stel je woonvoorkeuren in en geef aan
+                        welke woningkenmerken je belangrijk vindt.
+                    </p>
+
+                    <Link
+                        to="/preferences"
+                        className="logout-button"
+                        style={{
+                            display: "inline-block",
+                            textDecoration: "none"
+                        }}
+                    >
+                        Mijn voorkeuren beheren
+                    </Link>
+
+                </div>
 
                 <div className="user-card">
 
