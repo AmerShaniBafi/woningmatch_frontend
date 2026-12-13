@@ -16,6 +16,9 @@ function Dashboard() {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
+
+    // Logt de gebruiker uit.
+
     const handleLogout = async () => {
 
         setError("");
@@ -35,15 +38,19 @@ function Dashboard() {
         }
     };
 
+
     return (
 
         <main className="dashboard">
+
+            {/* Header */}
 
             <header className="dashboard-header">
 
                 <Brand />
 
                 <button
+                    type="button"
                     className="logout-button"
                     onClick={handleLogout}
                     disabled={loading}
@@ -54,6 +61,9 @@ function Dashboard() {
                 </button>
 
             </header>
+
+
+            {/* Dashboardinhoud */}
 
             <section className="dashboard-content">
 
@@ -68,27 +78,105 @@ function Dashboard() {
                     Ontdek woningen die bij jouw wensen passen.
                 </p>
 
-                <div className="user-card">
 
-                    <h2>Mijn woonvoorkeuren</h2>
+                {/* Navigatiekaarten */}
 
-                    <p>
-                        Stel je woonvoorkeuren in en geef aan
-                        welke woningkenmerken je belangrijk vindt.
-                    </p>
+                <nav
+                    className="dashboard-navigation"
+                    aria-label="Dashboard navigatie"
+                >
+
+                    {/* Woningaanbod */}
+
+                    <Link
+                        to="/properties"
+                        className="dashboard-navigation-card"
+                    >
+
+                        <span
+                            className="dashboard-card-icon"
+                            aria-hidden="true"
+                        >
+                            ⌂
+                        </span>
+
+                        <h2>Woningaanbod</h2>
+
+                        <p>
+                            Bekijk alle beschikbare woningen
+                            binnen WoningMatch.
+                        </p>
+
+                        <span className="dashboard-card-link">
+                            Bekijk woningen →
+                        </span>
+
+                    </Link>
+
+
+                    {/* Woonvoorkeuren */}
 
                     <Link
                         to="/preferences"
-                        className="logout-button"
-                        style={{
-                            display: "inline-block",
-                            textDecoration: "none"
-                        }}
+                        className="dashboard-navigation-card"
                     >
-                        Mijn voorkeuren beheren
+
+                        <span
+                            className="dashboard-card-icon"
+                            aria-hidden="true"
+                        >
+                            ⚙
+                        </span>
+
+                        <h2>Mijn woonvoorkeuren</h2>
+
+                        <p>
+                            Stel je persoonlijke woonvoorkeuren
+                            in of pas deze aan.
+                        </p>
+
+                        <span className="dashboard-card-link">
+                            Mijn voorkeuren →
+                        </span>
+
                     </Link>
 
-                </div>
+
+                    {/* Alleen zichtbaar voor administrators */}
+
+                    {user?.role === "ADMIN" && (
+
+                        <Link
+                            to="/admin/properties"
+                            className="dashboard-navigation-card"
+                        >
+
+                            <span
+                                className="dashboard-card-icon"
+                                aria-hidden="true"
+                            >
+                                ▤
+                            </span>
+
+                            <h2>Woningen beheren</h2>
+
+                            <p>
+                                Voeg woningen toe, wijzig
+                                woninggegevens en beheer foto's.
+                            </p>
+
+                            <span className="dashboard-card-link">
+                                Naar woningenbeheer →
+                            </span>
+
+                        </Link>
+
+                    )}
+
+                </nav>
+
+
+                {/* Accountgegevens */}
 
                 <div className="user-card">
 
@@ -105,6 +193,7 @@ function Dashboard() {
             </section>
 
         </main>
+
     );
 }
 

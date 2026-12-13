@@ -5,8 +5,15 @@ import Register from "./pages/Register/Register";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import Preference from "./pages/Preference/Preference";
 
+import Properties from "./pages/Property/Properties.tsx";
+import PropertyDetails from "./pages/Property/PropertyDetails";
+import ManageProperties from "./pages/Property/ManageProperties";
+import CreateProperty from "./pages/Property/CreateProperty";
+import EditProperty from "./pages/Property/EditProperty";
+
 import ProtectedRoute from "./routes/ProtectedRoute";
 import PublicRoute from "./routes/PublicRoute";
+import AdminRoute from "./routes/AdminRoute";
 
 import { useAuth } from "./authorization/userAuth";
 
@@ -23,6 +30,7 @@ function App() {
         <Routes>
 
             {/* Publieke routes */}
+
             <Route element={<PublicRoute />}>
 
                 <Route
@@ -37,7 +45,9 @@ function App() {
 
             </Route>
 
-            {/* Beveiligde routes */}
+
+            {/* Beveiligde routes voor ingelogde gebruikers */}
+
             <Route element={<ProtectedRoute />}>
 
                 <Route
@@ -50,9 +60,43 @@ function App() {
                     element={<Preference />}
                 />
 
+                <Route
+                    path="/properties"
+                    element={<Properties />}
+                />
+
+                <Route
+                    path="/properties/:id"
+                    element={<PropertyDetails />}
+                />
+
             </Route>
 
+
+            {/* Beveiligde routes voor administrators */}
+
+            <Route element={<AdminRoute />}>
+
+                <Route
+                    path="/admin/properties"
+                    element={<ManageProperties />}
+                />
+
+                <Route
+                    path="/admin/properties/create"
+                    element={<CreateProperty />}
+                />
+
+                <Route
+                    path="/admin/properties/:id/edit"
+                    element={<EditProperty />}
+                />
+
+            </Route>
+
+
             {/* Standaardroute */}
+
             <Route
                 path="*"
                 element={
@@ -64,6 +108,7 @@ function App() {
             />
 
         </Routes>
+
     );
 }
 

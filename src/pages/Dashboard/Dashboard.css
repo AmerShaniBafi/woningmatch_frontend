@@ -1,4 +1,3 @@
-
 .dashboard {
     min-height: 100vh;
     background: #f7f8f5;
@@ -26,6 +25,85 @@
     margin-bottom: 10px;
 }
 
+.dashboard-content > p {
+    color: #64746e;
+    line-height: 1.6;
+}
+
+
+/* Navigatie */
+
+.dashboard-navigation {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(250px, 1fr)
+    );
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.dashboard-navigation-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+    background: white;
+    border: 1px solid #dfe6e1;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #20312c;
+    transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease,
+            transform 0.2s ease;
+}
+
+.dashboard-navigation-card:hover {
+    border-color: #176b5b;
+    box-shadow: 0 6px 20px rgba(23, 107, 91, 0.08);
+    transform: translateY(-3px);
+}
+
+.dashboard-navigation-card:focus-visible {
+    outline: 2px solid #176b5b;
+    outline-offset: 3px;
+}
+
+.dashboard-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    background: #edf5f1;
+    color: #176b5b;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.dashboard-navigation-card h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+
+.dashboard-navigation-card p {
+    margin: 0 0 20px;
+    color: #64746e;
+    line-height: 1.6;
+}
+
+.dashboard-card-link {
+    margin-top: auto;
+    color: #176b5b;
+    font-weight: 700;
+}
+
+
+/* Accountgegevens */
+
 .user-card {
     background: white;
     padding: 24px;
@@ -37,6 +115,9 @@
 .user-card h2 {
     margin-top: 0;
 }
+
+
+/* Uitloggen */
 
 .logout-button {
     padding: 10px 20px;
@@ -55,9 +136,26 @@
     opacity: 0.6;
 }
 
+
+/* Responsive design */
+
 @media (max-width: 600px) {
+
     .dashboard-header,
     .dashboard-content {
+        padding: 20px;
+    }
+
+    .dashboard-content h1 {
+        font-size: 26px;
+    }
+
+    .dashboard-navigation {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .dashboard-navigation-card {
         padding: 20px;
     }
 }
