@@ -1,0 +1,278 @@
+.preference-page {
+    min-height: 100vh;
+    background: #f7f8f5;
+}
+
+.preference-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 40px;
+    background: white;
+    border-bottom: 1px solid #dfe6e1;
+}
+
+.preference-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+.preference-intro {
+    margin-bottom: 30px;
+}
+
+.preference-eyebrow {
+    color: #176b5b;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.preference-intro h1 {
+    margin: 12px 0;
+    font-size: clamp(28px, 4vw, 38px);
+}
+
+.preference-intro p {
+    color: #65736c;
+    line-height: 1.6;
+}
+
+.preference-form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 24px;
+}
+
+.preference-card {
+    min-width: 0;
+    margin: 0;
+    padding: 28px;
+    background: white;
+    border: 1px solid #dfe6e1;
+    border-radius: 12px;
+}
+
+.preference-card legend {
+    padding: 0 10px;
+    color: #20312c;
+    font-family: "Manrope", sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.preference-description {
+    margin: 0 0 25px;
+    color: #65736c;
+    line-height: 1.6;
+}
+
+.preference-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.preference-card select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d6dfd9;
+    border-radius: 8px;
+    background: white;
+    color: #20312c;
+    font: inherit;
+}
+
+.preference-card select:focus-visible {
+    outline: 2px solid #176b5b;
+    outline-offset: 2px;
+}
+
+.preference-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.preference-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: #f7f8f5;
+    border: 1px solid #dfe6e1;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.preference-checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: #176b5b;
+}
+
+.weight-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.weight-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.weight-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.weight-field strong {
+    color: #176b5b;
+}
+
+.weight-field input[type="range"] {
+    width: 100%;
+    margin: 0;
+    accent-color: #176b5b;
+    cursor: pointer;
+}
+
+.weight-summary {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f7f8f5;
+    border-radius: 8px;
+}
+
+.weight-summary progress {
+    width: 100%;
+    height: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    appearance: none;
+}
+
+.weight-summary progress::-webkit-progress-bar {
+    background: #dfe6e1;
+    border-radius: 10px;
+}
+
+.progress-valid::-webkit-progress-value {
+    background: #176b5b;
+    border-radius: 10px;
+}
+
+.progress-invalid::-webkit-progress-value {
+    background: #d97706;
+    border-radius: 10px;
+}
+
+.progress-valid::-moz-progress-bar {
+    background: #176b5b;
+}
+
+.progress-invalid::-moz-progress-bar {
+    background: #d97706;
+}
+
+.weight-valid {
+    color: #176b5b;
+}
+
+.weight-invalid {
+    color: #b45309;
+}
+
+.weight-summary p {
+    margin-bottom: 0;
+    color: #65736c;
+    font-size: 14px;
+}
+
+.preference-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+}
+
+.preference-back {
+    display: inline-block;
+    padding: 12px 20px;
+    color: #176b5b;
+    background: white;
+    border: 1px solid #176b5b;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.preference-back:hover {
+    background: #edf5f1;
+}
+
+.preference-submit {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #176b5b;
+    color: white;
+    font-weight: 700;
+}
+
+.preference-submit:hover:not(:disabled) {
+    background: #124e43;
+}
+
+.preference-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.preference-page :is(button, a, input):focus-visible {
+    outline: 2px solid #176b5b;
+    outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+
+    .preference-header {
+        padding: 20px;
+    }
+
+    .preference-content {
+        padding: 20px;
+    }
+
+    .preference-card {
+        padding: 20px;
+    }
+
+    .preference-grid,
+    .preference-options {
+        grid-template-columns: 1fr;
+    }
+
+    .preference-actions {
+        flex-direction: column-reverse;
+    }
+
+    .preference-actions > * {
+        width: 100%;
+        text-align: center;
+    }
+}

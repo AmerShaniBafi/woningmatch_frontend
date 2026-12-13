@@ -1,0 +1,1346 @@
+/* =========================================
+   Algemene pagina-instellingen
+   ========================================= */
+
+.property-page {
+    min-height: 100vh;
+    background: #f7f8f5;
+    color: #20312c;
+}
+
+.property-page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+.property-page-header {
+    margin-bottom: 28px;
+}
+
+.property-page-header h1,
+.property-details-header h1 {
+    margin: 0 0 10px;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.property-page-header p {
+    margin: 0;
+    color: #64746e;
+    line-height: 1.6;
+}
+
+.property-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #176b5b;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.property-back-button:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   Knoppen
+   ========================================= */
+
+.property-primary-button,
+.property-secondary-button,
+.property-edit-button,
+.property-delete-button,
+.property-card-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+            background 0.2s ease,
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+}
+
+.property-primary-button,
+.property-card-link {
+    background: #176b5b;
+    color: #ffffff;
+    border-color: #176b5b;
+}
+
+.property-primary-button:hover:not(:disabled),
+.property-card-link:hover {
+    background: #115448;
+    border-color: #115448;
+}
+
+.property-secondary-button {
+    background: #ffffff;
+    color: #176b5b;
+    border-color: #dfe6e1;
+}
+
+.property-secondary-button:hover:not(:disabled) {
+    background: #edf5f1;
+    border-color: #176b5b;
+}
+
+.property-edit-button {
+    background: #edf5f1;
+    color: #176b5b;
+    border-color: #d5e7df;
+}
+
+.property-edit-button:hover:not(:disabled) {
+    background: #dcece4;
+}
+
+.property-delete-button {
+    background: #fff1f1;
+    color: #b42318;
+    border-color: #f4d0d0;
+}
+
+.property-delete-button:hover:not(:disabled) {
+    background: #fce0e0;
+}
+
+.property-page button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.property-page button:focus-visible,
+.property-page a:focus-visible {
+    outline: 2px solid #176b5b;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   Meldingen en laadstatus
+   ========================================= */
+
+.property-form-error,
+.property-form-success,
+.property-upload-progress {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.property-form-error {
+    background: #fff1f1;
+    border-color: #f4d0d0;
+    color: #b42318;
+}
+
+.property-form-success {
+    background: #edf7ef;
+    border-color: #cce5d2;
+    color: #216b38;
+}
+
+.property-upload-progress {
+    background: #edf5f1;
+    border-color: #d5e7df;
+    color: #176b5b;
+}
+
+.property-loading {
+    padding: 60px 20px;
+    text-align: center;
+    color: #64746e;
+    font-weight: 500;
+}
+
+.property-empty-state {
+    padding: 48px 24px;
+    background: #ffffff;
+    border: 1px solid #dfe6e1;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.property-empty-state h2 {
+    margin: 0 0 12px;
+    font-size: 22px;
+}
+
+.property-empty-state p {
+    margin: 0 0 24px;
+    color: #64746e;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   Woningformulier
+   ========================================= */
+
+.property-form-card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #dfe6e1;
+    border-radius: 14px;
+}
+
+.property-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.property-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.property-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.property-form-section + .property-form-section {
+    padding-top: 28px;
+    border-top: 1px solid #e4eae6;
+}
+
+.property-form-section h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.property-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.property-form .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+}
+
+.property-form .form-field label {
+    color: #20312c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.property-form .form-field input,
+.property-form .form-field textarea,
+.property-form .form-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #d6dfd9;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #20312c;
+    font: inherit;
+    transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+}
+
+.property-form .form-field textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.property-form .form-field input::placeholder,
+.property-form .form-field textarea::placeholder {
+    color: #788780;
+}
+
+.property-form .form-field input:focus,
+.property-form .form-field textarea:focus,
+.property-form .form-field select:focus {
+    outline: none;
+    border-color: #176b5b;
+    box-shadow: 0 0 0 3px rgba(23, 107, 91, 0.1);
+}
+
+.property-form .form-field input:disabled,
+.property-form .form-field textarea:disabled,
+.property-form .form-field select:disabled {
+    background: #f4f6f4;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   Checkboxes
+   ========================================= */
+
+.property-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 4px;
+}
+
+.property-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.property-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #176b5b;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   Formulieracties
+   ========================================= */
+
+.property-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid #e4eae6;
+}
+
+
+/* =========================================
+   Foto-upload
+   ========================================= */
+
+.property-image-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 28px;
+    border-top: 1px solid #e4eae6;
+}
+
+.property-image-upload h2,
+.property-image-upload h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.property-image-upload-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.property-image-upload-description,
+.property-image-upload-hint,
+.property-image-count {
+    color: #64746e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.property-image-upload-area,
+.property-upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 140px;
+    padding: 24px;
+    border: 2px dashed #b5cfc2;
+    border-radius: 10px;
+    background: #f7faf8;
+    color: #176b5b;
+    text-align: center;
+    cursor: pointer;
+    transition:
+            background 0.2s ease,
+            border-color 0.2s ease;
+}
+
+.property-image-upload-area:hover,
+.property-upload-area:hover {
+    background: #edf5f1;
+    border-color: #176b5b;
+}
+
+.property-image-upload-area:focus-within,
+.property-upload-area:focus-within {
+    outline: 2px solid #176b5b;
+    outline-offset: 3px;
+}
+
+.property-image-upload input[type="file"] {
+    max-width: 100%;
+    font: inherit;
+    font-size: 14px;
+}
+
+.property-image-upload input[type="file"]::file-selector-button {
+    padding: 10px 16px;
+    margin-right: 12px;
+    border: 1px solid #176b5b;
+    border-radius: 8px;
+    background: #176b5b;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   Fotovoorbeelden
+   ========================================= */
+
+.property-image-grid,
+.property-image-preview-grid,
+.property-existing-images,
+.property-selected-images {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(150px, 1fr)
+    );
+    gap: 14px;
+}
+
+.property-image-preview,
+.property-image-item {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #dfe6e1;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.property-image-preview img,
+.property-image-item img {
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.property-image-preview-info,
+.property-image-item-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.property-image-remove-button,
+.property-image-delete-button {
+    padding: 7px 10px;
+    border: 1px solid #f4d0d0;
+    border-radius: 6px;
+    background: #fff1f1;
+    color: #b42318;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.property-image-remove-button:hover:not(:disabled),
+.property-image-delete-button:hover:not(:disabled) {
+    background: #fce0e0;
+}
+
+.property-main-image-label {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #edf5f1;
+    color: #176b5b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.property-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 100px;
+    padding: 16px;
+    background: #e7efea;
+    color: #64746e;
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* =========================================
+   Woningenbeheer
+   ========================================= */
+
+.property-management-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.property-management-header .property-page-header {
+    margin-bottom: 0;
+}
+
+.property-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 300px;
+    margin-bottom: 24px;
+    padding: 24px;
+    border: 1px solid #dfe6e1;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.property-stat-card span {
+    color: #64746e;
+    font-size: 14px;
+}
+
+.property-stat-card strong {
+    color: #176b5b;
+    font-family: "Manrope", sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.property-management-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.property-management-item {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+    border: 1px solid #dfe6e1;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.property-management-image {
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #e7efea;
+}
+
+.property-management-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.property-management-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.property-management-info h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.property-address {
+    margin: 0 0 12px;
+    color: #64746e;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.property-rent {
+    margin: 0 0 14px;
+    color: #176b5b;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.property-management-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.property-management-features span {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #f0f4f1;
+    color: #52635b;
+    font-size: 12px;
+}
+
+.property-management-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.property-management-actions button {
+    min-width: 120px;
+}
+
+
+/* =========================================
+   Zoeken en sorteren
+   ========================================= */
+
+.property-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #dfe6e1;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.property-search {
+    flex: 1;
+    min-width: 0;
+}
+
+.property-search input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 16px;
+    border: 1px solid #d6dfd9;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #20312c;
+    font: inherit;
+}
+
+.property-search input:focus,
+.property-sort select:focus {
+    outline: none;
+    border-color: #176b5b;
+    box-shadow: 0 0 0 3px rgba(23, 107, 91, 0.1);
+}
+
+.property-sort {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.property-sort label {
+    color: #64746e;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.property-sort select {
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid #d6dfd9;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #20312c;
+    font: inherit;
+    cursor: pointer;
+}
+
+.property-results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.property-results-count {
+    margin: 0;
+    color: #64746e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.property-reset-button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #176b5b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.property-reset-button:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   Woningenoverzicht
+   ========================================= */
+
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, 300px), 1fr)
+    );
+    gap: 24px;
+}
+
+
+/* =========================================
+   Woningkaart
+   ========================================= */
+
+.property-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #dfe6e1;
+    border-radius: 14px;
+    background: #ffffff;
+    transition:
+            box-shadow 0.2s ease,
+            transform 0.2s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(23, 107, 91, 0.09);
+}
+
+.property-card-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: #e7efea;
+}
+
+.property-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.property-card-image-count {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.property-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 14px;
+    padding: 22px;
+}
+
+.property-card-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.property-card-price {
+    margin: 0;
+    color: #176b5b;
+    font-family: "Manrope", sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.property-card-price span {
+    color: #64746e;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.property-card-energy-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #edf5f1;
+    color: #176b5b;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.property-card-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.property-card-address {
+    margin: 0;
+    color: #64746e;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.property-card-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 18px 0;
+    border-top: 1px solid #e4eae6;
+    border-bottom: 1px solid #e4eae6;
+}
+
+.property-card-feature {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.property-card-feature span {
+    color: #64746e;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.property-card-feature strong {
+    color: #20312c;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.property-card-link {
+    width: 100%;
+    margin-top: auto;
+}
+
+
+/* =========================================
+   Woningdetails
+   ========================================= */
+
+.property-details-header {
+    margin-bottom: 24px;
+}
+
+.property-details-header .property-address {
+    font-size: 16px;
+}
+
+
+/* =========================================
+   Fotogalerij
+   ========================================= */
+
+.property-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.property-gallery-main {
+    position: relative;
+    height: clamp(240px, 45vw, 520px);
+    overflow: hidden;
+    border-radius: 14px;
+    background: #e7efea;
+}
+
+.property-gallery-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #e7efea;
+}
+
+.property-gallery-previous,
+.property-gallery-next {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    color: #20312c;
+    font-size: 32px;
+    line-height: 1;
+    transform: translateY(-50%);
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.property-gallery-previous {
+    left: 16px;
+}
+
+.property-gallery-next {
+    right: 16px;
+}
+
+.property-gallery-previous:hover,
+.property-gallery-next:hover {
+    background: #ffffff;
+    color: #176b5b;
+}
+
+.property-gallery-counter {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.property-gallery-thumbnails {
+    display: flex;
+    gap: 12px;
+    padding: 4px;
+    overflow-x: auto;
+}
+
+.property-gallery-thumbnail {
+    flex: 0 0 120px;
+    height: 85px;
+    padding: 3px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.property-gallery-thumbnail.active {
+    border-color: #176b5b;
+}
+
+.property-gallery-thumbnail:hover {
+    border-color: #9dbfb0;
+}
+
+.property-gallery-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   Huurprijs op detailpagina
+   ========================================= */
+
+.property-details-price-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding: 28px;
+    border: 1px solid #dfe6e1;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.property-details-price-label {
+    color: #64746e;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.property-details-price {
+    margin: 6px 0 0;
+    color: #176b5b;
+    font-family: "Manrope", sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.property-details-price span {
+    color: #64746e;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   Woningkenmerken en omschrijving
+   ========================================= */
+
+.property-details-section {
+    margin-bottom: 24px;
+    padding: 28px;
+    border: 1px solid #dfe6e1;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.property-details-section h2 {
+    margin: 0 0 24px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.property-details-features {
+    display: grid;
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+    gap: 16px;
+}
+
+.property-details-feature {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border-radius: 8px;
+    background: #f4f7f5;
+    overflow-wrap: anywhere;
+}
+
+.property-details-feature span {
+    color: #64746e;
+    font-size: 13px;
+}
+
+.property-details-feature strong {
+    color: #20312c;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.property-details-description {
+    margin: 0;
+    color: #52635b;
+    font-size: 15px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   Tablet
+   ========================================= */
+
+@media (max-width: 1024px) {
+
+    .property-page-container {
+        padding: 30px;
+    }
+
+    .property-management-item {
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .property-management-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .property-details-features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================
+   Mobiele apparaten
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .property-page-container {
+        padding: 20px;
+    }
+
+    .property-page-header h1,
+    .property-details-header h1 {
+        font-size: 26px;
+    }
+
+    .property-back-button {
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    .property-form-card {
+        padding: 20px;
+    }
+
+    .property-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .property-checkboxes {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .property-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .property-form-actions button {
+        width: 100%;
+    }
+
+    .property-management-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .property-stat-card {
+        max-width: none;
+    }
+
+    .property-management-item {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .property-management-image {
+        height: 200px;
+    }
+
+    .property-management-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .property-management-actions button {
+        min-width: 0;
+        padding: 10px 12px;
+    }
+
+    .property-management-actions .property-delete-button {
+        grid-column: 1 / -1;
+    }
+
+    .property-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+
+    .property-sort {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .property-sort select {
+        width: 100%;
+    }
+
+    .property-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .property-card-image {
+        height: 210px;
+    }
+
+    .property-card-content {
+        padding: 18px;
+    }
+
+    .property-card-price {
+        font-size: 21px;
+    }
+
+    .property-gallery-main {
+        height: 260px;
+    }
+
+    .property-gallery-thumbnail {
+        flex-basis: 85px;
+        height: 65px;
+    }
+
+    .property-gallery-previous,
+    .property-gallery-next {
+        width: 36px;
+        height: 36px;
+        font-size: 26px;
+    }
+
+    .property-gallery-previous {
+        left: 10px;
+    }
+
+    .property-gallery-next {
+        right: 10px;
+    }
+
+    .property-details-price-card,
+    .property-details-section {
+        padding: 20px;
+    }
+
+    .property-details-price {
+        font-size: 28px;
+    }
+
+    .property-details-features {
+        gap: 10px;
+    }
+
+    .property-details-feature {
+        padding: 14px;
+    }
+
+    .property-image-grid,
+    .property-image-preview-grid,
+    .property-existing-images,
+    .property-selected-images {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .property-image-preview img,
+    .property-image-item img {
+        height: 110px;
+    }
+}
+
+
+/* =========================================
+   Kleine mobiele apparaten
+   ========================================= */
+
+@media (max-width: 360px) {
+
+    .property-page-container {
+        padding: 14px;
+    }
+
+    .property-form-card {
+        padding: 16px;
+    }
+
+    .property-details-features {
+        grid-template-columns: 1fr;
+    }
+
+    .property-card-features {
+        gap: 12px;
+    }
+}
+
+
+/* =========================================
+   Toegankelijkheid: minder animaties
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .property-page *,
+    .property-page *::before,
+    .property-page *::after {
+        transition: none;
+        animation: none;
+    }
+
+    .property-card:hover {
+        transform: none;
+    }
+}

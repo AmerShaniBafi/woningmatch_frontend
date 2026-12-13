@@ -1,0 +1,11 @@
+.auth-switch a {
+    text-decoration: none;
+    color: #176b5b;
+    font-weight: 800;
+    padding: 3px;
+}
+
+.auth-switch a:hover,
+.auth-switch a:focus-visible {
+    text-decoration: underline;
+}
